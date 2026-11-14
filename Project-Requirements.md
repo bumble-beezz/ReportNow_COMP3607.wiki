@@ -38,7 +38,8 @@ ReportNow successfully recorded project creation, opening, and modification duri
 
 However, Project deletion was not reliably detected. Although ReportNow could recognize other project activities, it could not consistently determine when a BlueJ project folder had been deleted. Instead, it would consider when a project is renamed as because the original project path would be changed.
 
-**How it could have been improved: **With more time and research, we could have used different java api’s such as https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/file/WatchService.html
+**How it could have been improved:**
+With more time and research, we could have used different java api’s such as https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/file/WatchService.html
 However, we were unsure how to implement it exactly and ran out of time.
 
 
