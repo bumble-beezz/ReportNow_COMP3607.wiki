@@ -1,23 +1,23 @@
-# Overview
-ReportNow is a plugin that operates passively in the background. It intercepts IDE events during a session to build a session profile, which is serialized into JSON and PDF formats.
-
 ## **Architecture**
-The system is divided into **four** subsystems:
+The system is divided into **three** primary layers:
 
-1. **Event Listeners:** Used to capture IDE state changes such as project open and close, compilation, runtime, and editor updates.
-2. **Data Storage:** A centralized storage system that aggregates telemetry data, calculates active vs. idle time and holds the current session state for future use.
-3. **Export System:** An independent module that is responsible for taking the data given by the data storage system and formatting it into JSON or PDF.
-4. **Console Interceptor:** A standard I/O stream handler that captures user program output while filtering out BlueJ's internal network and debug logs.
+1. **User Interface Layer:** The BlueJ IDE itself, which generates system events (eg., clicking "Compile", opening a project). ReportNow interacts with this via the BlueJ Extensions API.
+2. **Domain Layer:** Contains the application logic and domain objects.
+* SessionData acts as the central repository
+* Listeners act as controllers that receive system events from the UI layer and translate them into domain objects.
+3. **Technical Services Layer:** Handles technical and independent application problems.
+* ExportStrategy and its implementations (JsonExporter, PDFExporter) handle serialization and file I/O.
+* ConsoleOutputCapture intercepts standard I/O streams.
 
 ## **Data Flow**
 1. **Session start**:
-When the user opens BlueJ, the BlueJ API loads the ReportNow extension and calls the startup() method. The system then creates a SessionData object, which generates a unique session_id and records the start_ms. The system then prompts for (or loads) the Student ID, starts the ConsoleOutputCapture, and registers all the event listeners (Package, Class, Compile, and Execution) with the BlueJ API.
+The ReportNowExtension startup method initializes the Domain layer (creating a SessionData instance) and registers all necessary Observers (listeners) with the BlueJ API.
 
 2. **Event Capture and Storage**:
-As the user interacts with BlueJ (eg. clicking "Compile" or running a program), the BlueJ API triggers the corresponding listener. The listener parses the event data (e.g., extracting specific error lines from a failed compilation) and stores it in the in-memory SessionData cache. At the same time, background timers continuously check the file system to track when classes are added, modified, or deleted and open editors to record typing cadence.
+When a user interacts with BlueJ (eg. triggers a compilation), the BlueJ API fires an event. The corresponding Controller (e.g., RecordCompile) handles the event, parses the data (eg. extracting error messages), and invokes the appropriate domain mutation (eg. data.recordCompile()).
 
 3. **Exportation (via Session Termination or Manually)**:
-When a user manually selects "Export ReportNow.." via the Tools dropdown menu or closes BlueJ, the system stops the background timers and stops capturing the console. The system passes the generated SessionData to the ExportContext, which uses the ExportStrategy pattern to generate the final JSON and PDF files.
+Upon manual export or graceful shutdown, the ExportContext retrieves the aggregated data from SessionData and delegates the formatting to the Technical Services layer (JSON/PDF).
 
 ## **Threading**
 * **Main GUI Thread:** This handles BlueJ interactions and menu clicks
