@@ -1,0 +1,87 @@
+# Design Patterns Implemented
+
+## 1.  **Strategy Pattern**
+The ExportContext is the context object that delegates the task of writing a report to a concrete strategy (JsonExporter or PdfExporter). ReportNowExtension calls export() without needing to know which format is being generated.
+
+* **Annotated Code Snippet:** 
+[ExportContext.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/ExportContext.html)
+
+***
+
+### UML Class Diagram
+
+<img width="1111" height="357" alt="image" src="https://github.com/user-attachments/assets/195d5a22-118f-48fa-845b-681647deb6d4" />
+
+* **Open/Closed Principle:** New export formats (e.g., XML, CSV) can be added by creating a new class that implements ExportStrategy, without modifying ExportContext or the main extension class.
+* **Eliminates Conditional Logic:** Avoids monolithic if/else or switch statements in the export method.
+* **Separation of Concerns:** The export formatting logic is completely decoupled from the telemetry data collection.
+
+***
+
+## 2. **Observer Pattern**
+The BlueJ IDE acts as the Subject, and the plugin’s listener classes act as Observers. They are registered using bluej.add...Listener() and are notified when events occur.
+
+* **Annotated Code Snippet:** 
+[RecordCompile.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/listener/RecordCompile.html)
+
+***
+
+## UML Class Diagram
+<img width="1321" height="712" alt="image" src="https://github.com/user-attachments/assets/7baa4fb3-dfa4-44e1-8cbf-c7effeb14179" />
+
+* **Loose Coupling:** The BlueJ API does not need to know about RecordCompile or SessionData. It only knows it has a list of CompileListener objects to notify.
+* **Event-Driven:** The plugin reacts instantly to IDE events (compiling, running) without constantly checking the system for changes.
+
+***
+
+## 3. **Template Method Pattern**
+The TelemetryEvent abstract class enforces that every event must have a timestamp. It provides the invariant steps (timestamp generation) and leaves the getType() method abstract for subclasses to implement.
+
+* **Annotated Code Snippets:** 
+[TelemetryEvent.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/model/TelemetryEvent.html) and [CompileEvent.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/model/CompileEvent.html)
+
+
+***
+
+## UML Class Diagram
+
+<img width="1251" height="655" alt="image" src="https://github.com/user-attachments/assets/46d4ed6f-d6aa-41c2-a7a5-10d2ca253cab" />
+
+* **Code Reuse:** The logic for generating timestamps is written exactly once in the superclass.
+* **Enforces Consistency:** It is impossible to create a new event type without providing a timestamp. The superclass constructor enforces it.
+* **Hollywood Principle:** The superclass calls the subclass's getType() method. This ensures the invariant step (timestamp generation) is never bypassed.
+
+
+***
+
+## **SOLID Principles Applied**
+* **Single Responsibility Principle (SRP):** 
+[ParseCompileErrors](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/parser/ParseCompileErrors.html) is strictly responsible for parsing.
+[SessionData](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/storage/SessionData.html) 
+handles state aggregation.
+[PdfExporter](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/PdfExporter.html) handles PDF formatting.
+
+* **Open/Closed Principle (OCP):** 
+The system is open for extension but closed for modification. A new export format (eg. XML) can be added by creating a new class implementing 
+[ExportStrategy](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/ExportStrategy.html) without modifying 
+[ExportContext](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/ExportContext.html).
+
+* **Liskov Substitution Principle (LSP):** 
+[JsonExporter](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/JsonExporter.html) and 
+[PdfExporter](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/PdfExporter.html) can easily replace 
+[ExportStrategy](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/ExportStrategy.html) in the ExportContext without breaking the application. Any TelemetryEvent subclass can also replace the base class.
+
+* **Interface Segregation Principle (ISP):** 
+The BlueJ API uses specific listener interfaces (eg. CompileListener only has compile-related methods). This prevents classes like 
+[ExecutionListener](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/listener/ExecutionListener.html) from being forced to implement empty compile methods.
+
+* **Dependency Inversion Principle (DIP):** 
+The 
+[ExportContext](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/ExportContext.html) module does not depend on the concrete 
+[JsonExporter](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/JsonExporter.html) or 
+[PdfExporter](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/PdfExporter.html). 
+Both depend on the 
+[ExportStrategy](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/ExportStrategy.html) abstraction.
+
+
+
