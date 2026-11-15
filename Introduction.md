@@ -11,6 +11,7 @@ ReportNow is a BlueJ extension that collects, analyses, and reports on student c
 ## Wiki Pages
 
 - [Project Requirements](https://github.com/bumble-beezz/ReportNow_COMP3607/wiki/Project-Requirements)
+- [API Documentation (JavaDocs)](https://github.com/bumble-beezz/ReportNow_COMP3607/wiki/API-Documentation-(JavaDocs))
 - [Design Patterns and Principles](https://github.com/bumble-beezz/ReportNow_COMP3607/wiki/Design-Patterns-and-Principles)
 - [How to Run & Setup](https://github.com/bumble-beezz/ReportNow_COMP3607/wiki/How-to-Run-&-Setup)
 - [Testing and Evaluation](https://github.com/bumble-beezz/ReportNow_COMP3607/wiki/Testing-and-Evaluation)
