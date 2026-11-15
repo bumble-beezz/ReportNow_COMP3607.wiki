@@ -3,8 +3,26 @@
 ## 1.  **Strategy Pattern**
 The ExportContext is the context object that delegates the task of writing a report to a concrete strategy (JsonExporter or PdfExporter). ReportNowExtension calls export() without needing to know which format is being generated.
 
-* **Annotated Code Snippet:** 
-[ExportContext.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/ExportContext.html)
+### **Annotated Code Snippet:** 
+* **API Reference:** [ExportContext.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/export/ExportContext.html)
+
+public class ExportContext {
+    // Holds a reference to the Strategy interface
+    private ExportStrategy strategy;
+
+    // The strategy can be changed at runtime
+    public void setStrategy(ExportStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    public void export(SessionData data, File file) throws ExportException {
+        if (strategy == null) {
+            throw new IllegalStateException("No ExportStrategy set");
+        }
+        // Delegates the algorithm to the concrete strategy
+        strategy.export(data, file);
+    }
+}
 
 ***
 
@@ -21,8 +39,26 @@ The ExportContext is the context object that delegates the task of writing a rep
 ## 2. **Observer Pattern**
 The BlueJ IDE acts as the Subject, and the plugin’s listener classes act as Observers. They are registered using bluej.add...Listener() and are notified when events occur.
 
-* **Annotated Code Snippet:** 
-[RecordCompile.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/listener/RecordCompile.html)
+###  **Annotated Code Snippet:** 
+* **API Reference:** [RecordCompile.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/listener/RecordCompile.html)
+
+// Implements the observer interface
+public class RecordCompile implements CompileListener {
+    private final SessionData data;
+    private long startTimeMs;
+
+    @Override
+    public void compileStarted(CompileEvent event) {
+        startTimeMs = System.currentTimeMillis();
+    }
+
+    @Override
+    public void compileSucceeded(CompileEvent event) {
+        // The Subject (BlueJ) calls this method to notify the observer
+        long duration = System.currentTimeMillis() - startTimeMs;
+        data.recordCompile(data.getCurrentProjectName(), true, duration, new ArrayList<>());
+    }
+}
 
 ***
 
@@ -37,8 +73,34 @@ The BlueJ IDE acts as the Subject, and the plugin’s listener classes act as Ob
 ## 3. **Template Method Pattern**
 The TelemetryEvent abstract class enforces that every event must have a timestamp. It provides the invariant steps (timestamp generation) and leaves the getType() method abstract for subclasses to implement.
 
-* **Annotated Code Snippets:** 
-[TelemetryEvent.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/model/TelemetryEvent.html) and [CompileEvent.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/model/CompileEvent.html)
+### **Annotated Code Snippets:** 
+* **API References:** [TelemetryEvent.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/model/TelemetryEvent.html) and [CompileEvent.java](https://bumble-beezz.github.io/ReportNow_COMP3607/com/group22/reportnow/model/CompileEvent.html)
+
+// The abstract class defining the skeleton
+public abstract class TelemetryEvent {
+    private final long timestampMs;
+    private final String timestampIso;
+
+    // All subclasses must execute this logic
+    protected TelemetryEvent(long timestampMs) {
+        this.timestampMs = timestampMs;
+        this.timestampIso = Instant.ofEpochMilli(timestampMs).toString();
+    }
+
+    // The variant step that subclasses must override
+    @JsonProperty("event_type")
+    public abstract String getType();
+}
+
+// Concrete subclass
+public class CompileEvent extends TelemetryEvent {
+    
+    // Redefines the specific step for CompileEvents
+    @Override
+    public String getType() {
+        return "COMPILATION"; 
+    }
+}
 
 
 ***
