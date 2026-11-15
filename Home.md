@@ -59,9 +59,9 @@ Student ID: 816044172
 
 * **Storage Layer** — implemented SessionData.java and ConsoleOutputCapture.java.
 
-* **Model Layer** — implemented CompileEvent, ClassEvent, CompileError, and ProjectEvent.
+* **Model Layer** —  implemented compileEvent, ClassEvent, CompileError, ProjectEvent, SessionSummary and RunEvent; co-designed the TelemetryEvent abstract hierarchy.
 
-* **Listeners** — implemented ProjectLifecycleListener, ClassLifecycleListener, ExecutionListener, and TrackEditor.
+* **Listeners** — contributed to RecordCompile, TrackEditor, ProjectLifecycleListener, ClassLifecycleListener, and ExecutionListener.
 
 * **Parsers** — implemented ParseCompileErrors and MethodCounter.
 
@@ -98,11 +98,11 @@ Student ID: 400017923
 
 **Primary responsibilities:**
 
-* **Model Layer** — CompileEvent, ClassEvent, CompileError, ProjectEvent; co-designed the TelemetryEvent abstract hierarchy.
+* **Model Layer** — co-designed the TelemetryEvent abstract hierarchy.
 
 * **Parsers** — MethodCounter and contributed to ParseCompileErrors.
 
-* **Listeners** — TrackDocumentEdits and contributed to RecordCompile, TrackEditor, ProjectLifecycleListener, ClassLifecycleListener, and ExecutionListener.
+* **Listeners** — implemented ProjectLifecycleListener, ClassLifecycleListener, ExecutionListener, TrackDocumentEdits and TrackEditor.  
 
 * **Storage** — contributed to SessionData and ConsoleOutputCapture.
 
