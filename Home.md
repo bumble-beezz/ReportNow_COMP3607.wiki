@@ -80,7 +80,7 @@ Student ID: 816039066
 
 * **Exportation** — co-authored ExportStrategy and ExportException; contributed to JsonExporter and LoadPastSessions.
 
-* **Listener** — contributed to RecordCompile, TrackEditor, ProjectLifecycleListener, ClassLifecycleListener, ExecutionListener, and TrackDocumentEdits.
+* **Listener** — contributed to TrackEditor and TrackDocumentEdits.
 
 * **Parser** — contributed to ParseCompileErrors.
 
@@ -98,19 +98,23 @@ Student ID: 400017923
 
 **Primary responsibilities:**
 
-* **Model Layer** — co-designed the TelemetryEvent abstract hierarchy.
+* **Model Layer** — contributed to the TelemetryEvent.
 
-* **Parsers** — MethodCounter and contributed to ParseCompileErrors.
+* **Parsers** — contributed to ParseCompileErrors.
 
-* **Listeners** — implemented ProjectLifecycleListener, ClassLifecycleListener, ExecutionListener, TrackDocumentEdits and TrackEditor.  
+* **Listeners** — implemented ProjectLifecycleListener, ClassLifecycleListener, ExecutionListener, RecordCompile, TrackDocumentEdits, and TrackEditor.  
 
 * **Storage** — contributed to SessionData and ConsoleOutputCapture.
 
-* **Export** — contributed to ExportException, ExportStrategy, JsonExporter, and LoadPastSessions.
+* **Config** - implemeneted the StoreStudentId
+
+* **Export** — contributed to ConsoleSummary, ExportException, PdfExporter, JsonExporter, and LoadPastSessions.
 
 * **Main Extension** — contributed to ReportNowExtension.
 
-* **Testing contributions:** RecordCompileTest, ProjectLifecycleListenerTest, ExecutionListenerTest, ClassLifecycleListenerTest.
+* **Testing contributions** — RecordCompileTest, ProjectLifecycleListenerTest, ExecutionListenerTest, ClassLifecycleListenerTest.
+
+* **API Documentation** — implemented JavaDoc comments
 
 
 ***
