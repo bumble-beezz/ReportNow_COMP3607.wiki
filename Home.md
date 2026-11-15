@@ -61,7 +61,7 @@ Student ID: 816044172
 
 * **Model Layer** —  implemented compileEvent, ClassEvent, CompileError, ProjectEvent, SessionSummary and RunEvent; co-designed the TelemetryEvent abstract hierarchy.
 
-* **Listeners** — contributed to RecordCompile, TrackEditor, ProjectLifecycleListener, ClassLifecycleListener, and ExecutionListener.
+* **Listeners** — contributed to ClassLifecycleListener.
 
 * **Parsers** — implemented ParseCompileErrors and MethodCounter.
 
