@@ -56,7 +56,7 @@ Once ReportNow has been installed and loaded in BlueJ:
 7. When finished, close BlueJ to end the session and allow ReportNow to save the session data.
 
 ## **Exporting JSON and PDF Reports**
-ReportNow allows users to export their collected session data into JSON and PDF formats. It automatically exports the JSON report when the BlueJ project is closed, saving the recorded session data to the designated output folder. Users can also manually export their reports by selecting Export ReportNow... from the Tools menu.
+ReportNow allows users to export their collected session data into JSON and PDF formats. 
 Follow these steps to export the reports:
 1. Open the BlueJ project containing the session data.
 2. Navigate to the Tools menu.
