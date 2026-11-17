@@ -28,7 +28,7 @@ public class ExportContext {
 
 ### UML Class Diagram
 
-<img width="1111" height="357" alt="image" src="https://github.com/user-attachments/assets/195d5a22-118f-48fa-845b-681647deb6d4" />
+<img width="719" height="413" alt="StrategyClassDiagram" src="https://github.com/user-attachments/assets/cd471f98-e353-4416-a5fb-374231faa858" />
 
 * **Open/Closed Principle:** New export formats (e.g., XML, CSV) can be added by creating a new class that implements ExportStrategy, without modifying ExportContext or the main extension class.
 * **Eliminates Conditional Logic:** Avoids monolithic if/else or switch statements in the export method.
