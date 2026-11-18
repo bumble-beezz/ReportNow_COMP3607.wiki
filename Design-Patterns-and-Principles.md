@@ -61,10 +61,10 @@ public class RecordCompile implements CompileListener {
 }
 
 ***
+<img width="728" height="466" alt="Screenshot 2026-11-17 214451" src="https://github.com/user-attachments/assets/d51dfae7-1158-432e-a1c0-44f9d84e1b87" />
 
 ## UML Class Diagram
 
-<img width="644" height="494" alt="Screenshot 2026-11-17 172657" src="https://github.com/user-attachments/assets/fac08c3c-2f19-496b-b5ce-32e125457315" />
 
 * **Loose Coupling:** The BlueJ API does not need to know about RecordCompile or SessionData. It only knows it has a list of CompileListener objects to notify.
 * **Event-Driven:** The plugin reacts instantly to IDE events (compiling, running) without constantly checking the system for changes.
