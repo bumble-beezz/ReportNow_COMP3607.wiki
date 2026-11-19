@@ -83,13 +83,18 @@ public class RecordCompile implements CompileListener {
 }
 
 ***
-<img width="728" height="466" alt="Screenshot 2026-11-17 214451" src="https://github.com/user-attachments/assets/d51dfae7-1158-432e-a1c0-44f9d84e1b87" />
+<img width="647" height="619" alt="Screenshot 2026-11-19 001540" src="https://github.com/user-attachments/assets/8f60e76b-1c3f-46fe-bd8e-baf0888b6e25" />
+
 
 ## UML Class Diagram
 
 
-* **Loose Coupling:** The BlueJ API does not need to know about RecordCompile or SessionData. It only knows it has a list of CompileListener objects to notify.
-* **Event-Driven:** The plugin reacts instantly to IDE events (compiling, running) without constantly checking the system for changes.
+*  **Loose Coupling:** BlueJ communicates with the listeners through the `PackageListener` and `CompileListener` interfaces without needing to know how each listener processes the events.
+
+*  **Event-Driven Programming:** ReportNow responds to BlueJ events, such as opening or closing projects and compiling code. The listeners record these activities in `SessionData`.
+
+*  **Separation of Concerns:** Each listener has its own responsibility. `ProjectLifecycleListener` handles project activities, `TrackEditor` monitors editing activity, and `RecordCompile` tracks compilation results.
+
 
 ***
 
