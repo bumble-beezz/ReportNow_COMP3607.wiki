@@ -1,6 +1,26 @@
+# Design Patterns and Principles
+
+## 1. System Design and Class Diagrams
+
+### 1.1 Report and Export
+
+The Report and Export section is responsible for generating the PDF and JSON reports in ReportNow. It uses the information collected during a student's coding session, such as compilation attempts, errors, program executions, class changes, and previous session data.
+
+ReportNowExtension manages the report generation process, while ExportContext uses the ExportStrategy interface to generate reports through either JsonExporter or PdfExporter. Other classes, such as LoadPastSessions and ConsoleSummary, help provide additional information for the reports.
+
+<img width="736" height="642" alt="reporting class diagram" src="https://github.com/user-attachments/assets/ab540a00-ece0-448e-a686-c1364b62f8cc" />
+
+* Separation of Concerns: Report generation is kept separate from the collection of coding activities, making ReportNow easier to maintain and update.
+
+* Encapsulation: Classes such as SessionData and ExportContext manage their own data and provide methods for other classes to access their functionality.
+
+* Code Reusability: Both JsonExporter and PdfExporter use the session information stored in SessionData, allowing the same data to be used to generate reports in different formats.
+
+***
 # Design Patterns Implemented
 
-## 1.  **Strategy Pattern**
+## 1. **Strategy Pattern**
+
 The ExportContext is the context object that delegates the task of writing a report to a concrete strategy (JsonExporter or PdfExporter). ReportNowExtension calls export() without needing to know which format is being generated.
 
 ### **Annotated Code Snippet:** 
@@ -28,7 +48,8 @@ public class ExportContext {
 
 ### UML Class Diagram
 
-<img width="719" height="413" alt="StrategyClassDiagram" src="https://github.com/user-attachments/assets/cd471f98-e353-4416-a5fb-374231faa858" />
+<img width="748" height="503" alt="Strategy Class Diagram" src="https://github.com/user-attachments/assets/be0a020c-beff-418f-b3cc-e6bb32602e77" />
+
 
 * **Open/Closed Principle:** New export formats (e.g., XML, CSV) can be added by creating a new class that implements ExportStrategy, without modifying ExportContext or the main extension class.
 * **Eliminates Conditional Logic:** Avoids monolithic if/else or switch statements in the export method.
