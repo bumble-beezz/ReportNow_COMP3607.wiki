@@ -130,12 +130,16 @@ public class CompileEvent extends TelemetryEvent {
 
 ## UML Class Diagram
 
-<img width="1251" height="655" alt="image" src="https://github.com/user-attachments/assets/46d4ed6f-d6aa-41c2-a7a5-10d2ca253cab" />
+<img width="979" height="397" alt="Template ClassDiagram" src="https://github.com/user-attachments/assets/676506d8-9c1c-4109-ac71-99873072df60" />
 
-* **Code Reuse:** The logic for generating timestamps is written exactly once in the superclass.
-* **Enforces Consistency:** It is impossible to create a new event type without providing a timestamp. The superclass constructor enforces it.
-* **Hollywood Principle:** The superclass calls the subclass's getType() method. This ensures the invariant step (timestamp generation) is never bypassed.
 
+*  **Inheritance:** `CompileEvent`, `RunEvent`, `ClassEvent`, and `ProjectEvent` extend the abstract `TelemetryEvent` class. This allows them to share common properties such as timestamps.
+
+*  **Polymorphism:** Each event subclass provides its own implementation of `getType()`, allowing different events to be identified and handled through the common `TelemetryEvent` type.
+
+*  **Code Reusability:** Common timestamp attributes and methods are defined in `TelemetryEvent`, reducing the need to repeat the same code in each event subclass.
+
+*  **Encapsulation:** The timestamp attributes are private and accessed through getter methods, helping to protect the event data.
 
 ***
 
