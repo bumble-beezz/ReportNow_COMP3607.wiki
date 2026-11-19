@@ -12,10 +12,10 @@ Before installing and running ReportNow, ensure that the following software is a
 
 ## **Installing ReportNow**
 Follow these steps to download, build, and install ReportNow:
-1. Open the ReportNow GitHub repository: https://github.com/bumble-beezz/ReportNow
+1. Open the ReportNow GitHub repository: https://github.com/bumble-beezz/ReportNow_COMP3607
 2. Clone the repository to your computer using Git. Open PowerShell and run:
-**git clone https://github.com/bumble-beezz/ReportNow.git**
-3. Navigate into the downloaded project folder: **cd ReportNow.** Ensure that you are in the project folder containing pom.xml.
+**git clone https://github.com/bumble-beezz/ReportNow_COMP3607.git**
+3. Navigate into the downloaded project folder: **cd ReportNow_COMP3607.** Ensure that you are in the project folder containing pom.xml.
 6. Build the project by running: **mvn clean package**
 7. Once the build completes successfully, locate the generated JAR file in the project's target folder. It should be named **bluej-reportnow-1.0-SNAPSHOT.jar.**
 8. Close BlueJ if it is currently running.
@@ -28,16 +28,24 @@ Follow these steps to download, build, and install ReportNow:
 
 ## **Opening BlueJ and Loading the Extension**
 After installing the ReportNow JAR file:
+
 1. Open BlueJ.
-2. Allow BlueJ to finish loading.
-3. Navigate to Help → Installed Extensions.
-4. Check the list of installed extensions for ReportNow.
-5. If ReportNow appears in the list, the extension has been successfully installed and loaded.
-6. Once the extension is loaded, ReportNow is ready to collect telemetry data during the BlueJ session.
+2. The first time ReportNow runs, a "ReportNow Setup" window asks for your Student ID. Enter your ID and click OK.
+* The ID is saved in %USERPROFILE%\.reportnow\config.properties and is not requested again.
+* If you click Cancel or leave the field blank, reports are labelled UNKNOWN_STUDENT, and you will be asked again the next time BlueJ starts.
+* To change a saved ID, close BlueJ, delete config.properties, and reopen BlueJ.
+3. Allow BlueJ to finish loading.
+4. Navigate to Help → Installed Extensions.
+5. Check that ReportNow Telemetry appears in the list of installed extensions. If it does, the extension is loaded and is collecting telemetry data for this session.
 
 > **Note:** If ReportNow does not appear, close BlueJ and check that the JAR file was copied into the correct extensions folder. Restart BlueJ after correcting the installation.
 
+
 <img width="500" height="368" alt="image" src="https://github.com/user-attachments/assets/51c9a183-a534-48ba-a3be-49a3ab34b9f4" />
+
+***
+<img width="692" height="367" alt="image" src="https://github.com/user-attachments/assets/ce3408d6-7f8e-4715-922d-d23d5022eeff" />
+
 
 
 ## **Running ReportNow**
@@ -85,6 +93,8 @@ If you encounter problems while installing or using ReportNow, refer to the foll
 |---|---|
 | ReportNow does not appear under Installed Extensions. | Check that the JAR file is in the correct BlueJ extensions folder and restart BlueJ. |
 | Maven build fails. | Ensure that the correct JDK and Maven versions are installed and that the terminal is open in the project folder containing `pom.xml`. |
+| The Student ID window does not appear. | An ID is already saved. Delete `%USERPROFILE%\.reportnow\config.properties` to be asked again. |
+| Reports show `UNKNOWN_STUDENT`. | The Student ID window was cancelled or left blank. Restart BlueJ and enter your ID. |
 | JSON or PDF reports are not generated. | Check that a valid output folder was selected and that you have permission to save files there. |
 | Exported reports contain incomplete session data. | Ensure that ReportNow was loaded before performing project activities and that the session was saved correctly. |
 | The exported PDF cannot be opened. | Check that the export completed successfully and try generating the report again. |
