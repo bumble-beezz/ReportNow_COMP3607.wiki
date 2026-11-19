@@ -48,10 +48,11 @@ public class ExportContext {
 
 ### UML Class Diagram
 
-<img width="748" height="503" alt="Strategy Class Diagram" src="https://github.com/user-attachments/assets/be0a020c-beff-418f-b3cc-e6bb32602e77" />
+
+<img width="748" height="503" alt="Strategy Class Diagram" src="https://github.com/user-attachments/assets/a3b60838-249a-487b-b97d-d9210be9ca5e" />
 
 
-* **Open/Closed Principle:** New export formats (e.g., XML, CSV) can be added by creating a new class that implements ExportStrategy, without modifying ExportContext or the main extension class.
+* **Open/Closed Principle:** Open/Closed Principle: New export formats (e.g., XML, CSV) can be added by creating a new class that implements ExportStrategy, without modifying ExportContext.
 * **Eliminates Conditional Logic:** Avoids monolithic if/else or switch statements in the export method.
 * **Separation of Concerns:** The export formatting logic is completely decoupled from the telemetry data collection.
 
